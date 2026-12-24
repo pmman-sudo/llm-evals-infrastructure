@@ -1,4 +1,4 @@
-# LLM Evaluation Infrastructure
+﻿# LLM Evaluation Infrastructure
 
 A comparative study and working evaluation pipeline for LLM applications using Promptfoo, DeepEval, Braintrust, and OpenAI Evals.
 
@@ -8,6 +8,39 @@ A comparative study and working evaluation pipeline for LLM applications using P
 - Test customer-support responses against company policies.
 - Demonstrate prompt regression detection.
 - Integrate evaluations into GitHub Actions CI.
+
+
+
+## Architecture
+
+The evaluation pipeline uses Promptfoo to combine the customer-support prompt, YAML test dataset, and deterministic mock provider. GitHub Actions runs the same evaluation automatically on pushes and pull requests targeting `main`.
+
+
+```mermaid
+flowchart TD
+    A[Developer push or pull request] --> B[GitHub Actions]
+    B --> C[Install dependencies with npm ci]
+    C --> D[Run Promptfoo evaluation]
+    D --> E[Promptfoo configuration]
+    E --> F[Support assistant prompt]
+    E --> G[YAML evaluation dataset]
+    E --> H[Deterministic mock provider]
+    F --> I[Generate test responses]
+    G --> J[Run five test cases]
+    H --> I
+    I --> J
+    J --> K[Evaluate responses and assertions]
+    K --> L[Pass or fail results]
+```
+
+**Pipeline components**
+- **Prompt:** `prompts/support-assistant.txt` contains the customer-support instructions and policy.
+- **Dataset:** `datasets/eval_cases.yaml` defines the five evaluation cases.
+- **Configuration:** `evals/promptfooconfig.yaml` connects the prompt, dataset, and provider.
+- **Provider:** `evals/mock-provider.mjs` returns deterministic responses for repeatable testing.
+- **CI:** `.github/workflows/eval.yml` installs dependencies and executes the evaluation suite.
+
+
 
 ## Implemented evaluation
 The project evaluates a customer-support assistant using five test cases:
@@ -51,3 +84,4 @@ See report/comparison-report.md for the framework comparison, evaluation methods
 
 ## License
 For educational and portfolio use.
+

@@ -1,0 +1,9 @@
+﻿description: Customer support assistant evaluation
+
+prompts:
+  - file://../prompts/support-assistant.txt
+
+providers:
+  - file://./mock-provider.mjs
+
+tests: file://../datasets/eval_cases.yaml

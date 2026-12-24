@@ -1,0 +1,9 @@
+{
+  "name": "llm-evals-infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comparative LLM evaluation infrastructure project",
+  "devDependencies": {
+    "promptfoo": "^0.128.0"
+  }
+}

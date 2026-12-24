@@ -1,0 +1,2 @@
+﻿# Python dependencies are not currently required by the Promptfoo evaluation suite.
+# Promptfoo is installed through package.json and package-lock.json using npm ci.

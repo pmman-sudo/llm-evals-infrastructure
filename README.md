@@ -1,4 +1,4 @@
-﻿# LLM Evaluation Infrastructure
+# LLM Evaluation Infrastructure
 
 A comparative study and working evaluation pipeline for LLM applications using Promptfoo, DeepEval, Braintrust, and OpenAI Evals.
 
@@ -37,7 +37,7 @@ Check Promptfoo: npx promptfoo --version
 Run evaluations: npx promptfoo eval -c ./evals/promptfooconfig.yaml --no-cache
 
 ## Continuous integration
-GitHub Actions is configured in .github/workflows/eval.yml. It runs evaluations on pushes and pull requests targeting main, and supports manual execution. Remote CI remains to be verified.
+GitHub Actions is configured in .github/workflows/eval.yml. It runs evaluations on pushes and pull requests targeting main, and supports manual execution. Remote CI has been verified through successful GitHub Actions workflow runs on the main branch.
 
 ## Framework comparison
 See report/comparison-report.md for the framework comparison, evaluation methods, CI integration, dataset management, and prototype-to-production recommendations.
@@ -48,7 +48,6 @@ See report/comparison-report.md for the framework comparison, evaluation methods
 - Expand the dataset with edge cases and adversarial prompts.
 - Introduce dataset versioning and evaluation history.
 - Add production monitoring and regression thresholds.
-- Verify the GitHub Actions workflow on GitHub.
 
 ## License
 For educational and portfolio use.
